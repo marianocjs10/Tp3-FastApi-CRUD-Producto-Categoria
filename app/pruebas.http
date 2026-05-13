@@ -1,0 +1,83 @@
+### =========================================
+### REST CLIENT - CRUD PRODUCTOS TECNOLÓGICOS
+### =========================================
+
+@baseUrl = http://localhost:8000/producto
+
+### ─────────────────────────────────────────
+### CREAR PRODUCTO
+### Mouse Gamer Logitech
+### ─────────────────────────────────────────
+POST {{baseUrl}}/
+Content-Type: application/json
+
+{
+  "nombre": "Mouse Gamer Logitech G203",
+  "descripcion": "Mouse RGB con sensor HERO",
+  "precio_base": "45999",
+  "imagen_url": "img_78",
+  "disponible": true
+}
+
+### ─────────────────────────────────────────
+### OBTENER TODOS LOS PRODUCTOS
+### ─────────────────────────────────────────
+GET {{baseUrl}}/
+
+### ─────────────────────────────────────────
+### OBTENER PRODUCTO POR ID
+### ─────────────────────────────────────────
+GET {{baseUrl}}/1
+
+### ─────────────────────────────────────────
+### ACTUALIZAR PRODUCTO
+### Cambiar precio y disponibilidad
+### ─────────────────────────────────────────
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+
+{
+  "precio_base": "49999",
+  "disponible": false
+}
+
+### ─────────────────────────────────────────
+### ELIMINAR PRODUCTO
+### ─────────────────────────────────────────
+DELETE {{baseUrl}}/5
+
+### ─────────────────────────────────────────
+### ASIGNAR PRODUCTO A CATEGORÍA
+### categoria_id = 2 (Periféricos)
+### ─────────────────────────────────────────
+POST {{baseUrl}}/2/categorias
+Content-Type: application/json
+
+{
+  "categoria_id": 1
+}
+
+### ─────────────────────────────────────────
+### ELIMINAR PRODUCTO DE CATEGORÍA
+### ─────────────────────────────────────────
+DELETE {{baseUrl}}/2/categorias/1
+
+### ─────────────────────────────────────────
+### OBTENER CATEGORÍAS DE UN PRODUCTO
+### ─────────────────────────────────────────
+GET {{baseUrl}}/2/categorias
+
+### ─────────────────────────────────────────
+### CREAR PRODUCTO
+### Teclado Mecánico Redragon
+### ─────────────────────────────────────────
+POST {{baseUrl}}/
+Content-Type: application/json
+
+{
+  "nombre": "Teclado Mecánico Redragon Kumara",
+  "descripcion": "Teclado TKL con switches blue",
+  "precio_base": "78999",
+  "imagen_url": "img_45",
+  "disponible": true
+}
